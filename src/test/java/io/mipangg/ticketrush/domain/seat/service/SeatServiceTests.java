@@ -20,7 +20,6 @@ import io.mipangg.ticketrush.domain.seat.repository.SeatGradeRepository;
 import io.mipangg.ticketrush.domain.seat.repository.SeatRepository;
 import io.mipangg.ticketrush.global.common.CursorResponse;
 import io.mipangg.ticketrush.global.exception.CustomLogicException;
-import java.awt.Cursor;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;

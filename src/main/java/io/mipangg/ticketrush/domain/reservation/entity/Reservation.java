@@ -62,4 +62,15 @@ public class Reservation extends BaseEntity {
         this.concert = concert;
     }
 
+    public void markAsConfirmed() {
+        this.status = ReservationStatus.CONFIRMED;
+    }
+
+    public void markAsCancelled() {
+        this.status = ReservationStatus.CANCELLED;
+    }
+
+    public void markAsExpired() {
+        this.status = ReservationStatus.EXPIRED;
+    }
 }

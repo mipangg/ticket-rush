@@ -111,7 +111,7 @@ class ConcertServiceTests {
         int size = 10;
         List<Concert> concerts = genConcerts();
 
-        when(concertRepository.findConcerts(null, PageRequest.of(0, size + 1)))
+        when(concertRepository.findAllAfterCursor(null, PageRequest.of(0, size + 1)))
                 .thenReturn(concerts);
 
         CursorResponse<ConcertSummaryResponse> resp = concertService.getConcerts(null, size);
