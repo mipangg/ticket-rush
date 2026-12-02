@@ -2,7 +2,10 @@ package io.mipangg.ticketrush.domain.payment.service;
 
 import io.mipangg.ticketrush.domain.payment.dto.PaymentCreateRequest;
 import io.mipangg.ticketrush.domain.payment.dto.PaymentCreateResponse;
+import io.mipangg.ticketrush.domain.payment.dto.PaymentMockResultRequest;
 import io.mipangg.ticketrush.domain.payment.entity.Payment;
+import io.mipangg.ticketrush.domain.payment.entity.PaymentResult;
+import io.mipangg.ticketrush.domain.payment.entity.PaymentStatus;
 import io.mipangg.ticketrush.domain.payment.repository.PaymentRepository;
 import io.mipangg.ticketrush.domain.reservation.entity.Reservation;
 import io.mipangg.ticketrush.domain.reservation.entity.ReservationSeat;
@@ -90,4 +93,33 @@ public class PaymentService {
         );
     }
 
+    @Transactional
+    public void processMockPaymentResult(long paymentId, PaymentMockResultRequest req) {
+
+        // 결제 정보 조회
+        Payment targetPayment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new CustomLogicException(
+                        ErrorCode.NOT_FOUND,
+                        "결제 데이터를 찾을 수 없습니다."
+                ));
+
+        // 결제 상태 확인
+        if (targetPayment.getStatus() != PaymentStatus.PENDING) {
+            throw new CustomLogicException(ErrorCode.BAD_REQUEST, "잘못된 결제에 대한 요청입니다.");
+        }
+
+        // 결제 및 예약 상태 변경
+        switch (req.result()) {
+            case SUCCESS:
+                targetPayment.markAsSuccess();
+                targetPayment.getReservation().markAsConfirmed();
+                break;
+            case FAILED:
+                targetPayment.markAsFailed();
+                break;
+            default:
+                break;
+        }
+
+    }
 }

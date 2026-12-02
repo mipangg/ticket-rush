@@ -20,7 +20,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Getter
@@ -35,7 +34,6 @@ public class Reservation extends BaseEntity {
     @Column(nullable = false)
     private Long id;
 
-    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ReservationStatus status;
@@ -64,4 +62,15 @@ public class Reservation extends BaseEntity {
         this.concert = concert;
     }
 
+    public void markAsConfirmed() {
+        this.status = ReservationStatus.CONFIRMED;
+    }
+
+    public void markAsCancelled() {
+        this.status = ReservationStatus.CANCELLED;
+    }
+
+    public void markAsExpired() {
+        this.status = ReservationStatus.EXPIRED;
+    }
 }

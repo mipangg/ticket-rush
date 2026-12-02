@@ -2,7 +2,6 @@ package io.mipangg.ticketrush.domain.payment.entity;
 
 import io.mipangg.ticketrush.domain.common.BaseEntity;
 import io.mipangg.ticketrush.domain.reservation.entity.Reservation;
-import io.mipangg.ticketrush.domain.reservation.entity.ReservationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -19,7 +18,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Getter
@@ -42,7 +40,6 @@ public class Payment extends BaseEntity {
     @JoinColumn(name = "reservation_id", nullable = false)
     private Reservation reservation;
 
-    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PaymentStatus status;
@@ -57,5 +54,17 @@ public class Payment extends BaseEntity {
         this.price = price;
         this.reservation = reservation;
         this.status = PaymentStatus.PENDING;
+    }
+
+    public void markAsSuccess() {
+        this.status = PaymentStatus.SUCCESS;
+    }
+
+    public void markAsFailed() {
+        this.status = PaymentStatus.FAILED;
+    }
+
+    public void markAsCancelled() {
+        this.status = PaymentStatus.CANCELLED;
     }
 }
