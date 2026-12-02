@@ -43,7 +43,7 @@ class PaymentControllerTests {
                 5001L,
                 "MOCK-20260921-000001",
                 BigDecimal.valueOf(300000),
-                PaymentStatus.SUCCESS,
+                PaymentStatus.PENDING,
                 LocalDateTime.of(2026, 9, 21, 16, 30)
         );
 
@@ -56,7 +56,7 @@ class PaymentControllerTests {
                 .andExpect(jsonPath("$.id").value(5001L))
                 .andExpect(jsonPath("$.transactionId").value("MOCK-20260921-000001"))
                 .andExpect(jsonPath("$.price").value(300000))
-                .andExpect(jsonPath("$.status").value(PaymentStatus.SUCCESS.toString()))
+                .andExpect(jsonPath("$.status").value(PaymentStatus.PENDING.toString()))
                 .andDo(print());
 
         verify(paymentService).savePayment(req);

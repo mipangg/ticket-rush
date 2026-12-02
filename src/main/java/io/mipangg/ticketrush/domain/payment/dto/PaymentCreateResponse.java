@@ -16,7 +16,7 @@ public record PaymentCreateResponse(
         @Schema(description = "결제 금액", example = "300000")
         BigDecimal price,
 
-        @Schema(description = "결제 상태", example = "SUCCESS")
+        @Schema(description = "결제 상태", example = "PENDING")
         PaymentStatus status,
 
         @Schema(description = "결제 생성 시각", example = "2026-09-21T16:30:00")

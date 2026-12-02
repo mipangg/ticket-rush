@@ -22,4 +22,10 @@ public interface ReservationSeatRepository extends JpaRepository<ReservationSeat
             @Param("seats") List<Seat> seats,
             @Param("statuses") List<ReservationStatus> statuses
     );
+
+    @Query("select rs from ReservationSeat rs "
+            + "join fetch rs.seat "
+            + "join fetch rs.seat.seatGrade "
+            + "where rs.reservation.id = :reservationId")
+    List<ReservationSeat> findByReservationId(@Param("reservationId") Long reservationId);
 }

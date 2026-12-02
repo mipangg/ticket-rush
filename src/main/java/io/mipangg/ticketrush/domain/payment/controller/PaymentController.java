@@ -28,9 +28,10 @@ public class PaymentController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "결제 생성 성공"),
-            @ApiResponse(responseCode = "400", description = "잘못된 정보를 포함한 결제"),
+            @ApiResponse(responseCode = "400", description = "잘못된 사용자를 포함한 결제"),
+            @ApiResponse(responseCode = "400", description = "잘못된 예약에 대한 결제"),
             @ApiResponse(responseCode = "404", description = "존재하지 않는 예약"),
-            @ApiResponse(responseCode = "404", description = "존재하지 않는 사용자")
+            @ApiResponse(responseCode = "409", description = "이미 존재하는 결제")
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
