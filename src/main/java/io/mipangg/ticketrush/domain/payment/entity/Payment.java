@@ -19,6 +19,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Getter
@@ -41,20 +42,20 @@ public class Payment extends BaseEntity {
     @JoinColumn(name = "reservation_id", nullable = false)
     private Reservation reservation;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ReservationStatus status;
+    private PaymentStatus status;
 
     @Builder
     public Payment(
             String transactionId,
             BigDecimal price,
-            Reservation reservation,
-            ReservationStatus status
+            Reservation reservation
     ) {
         this.transactionId = transactionId;
         this.price = price;
         this.reservation = reservation;
-        this.status = status;
+        this.status = PaymentStatus.PENDING;
     }
 }
